@@ -11,68 +11,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased text-primary-dark overscroll-none selection:bg-primary-gold/30">
-        <!-- Top Header -->
-        <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 shadow-sm">
-            <div class="container mx-auto px-6  flex items-center justify-between gap-8">
-                <!-- Logo & Menu -->
-                <div class="flex items-center gap-6 shrink-0">
-                    
-                    <div class="flex items-center group cursor-pointer">
-                        <img src="{{ asset('images/books.png.png') }}" alt="Books Academy Logo" class="h-[150px] w-auto object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110">
-                    </div>
-                </div>
+        @include('partials.header')
 
-                <!-- Search Bar -->
-                <div class="flex-1 max-w-2xl hidden md:flex items-center">
-                    <div class="flex w-full group">
-                        <input type="text" placeholder="Type Title, Author, Keyword or ISBN" class="w-full bg-[#F3F4F6] border-none py-3 px-6 rounded-l-xl focus:ring-2 focus:ring-[#E67E22]/20 text-sm outline-none transition-all">
-                        <button class="bg-[#E67E22] text-white px-8 py-3 rounded-r-xl font-bold text-sm hover:bg-[#D35400] transition-colors shadow-lg shadow-orange-500/20">Search</button>
-                    </div>
-                </div>
-
-                <!-- Contact & User -->
-                <div class="flex items-center gap-8 shrink-0">
-                    <div class="hidden xl:flex items-center gap-3">
-                        <div class="h-10 w-10 bg-orange-50 text-[#E67E22] rounded-full flex items-center justify-center">
-                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="text-[12px] font-bold text-gray-400 uppercase tracking-widest leading-none">Hotline</span>
-                            <span class="text-m font-bold text-primary-dark">(254) 800 1189</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-5">
-                        <button class="relative hover:text-[#E67E22] transition-colors">
-                            <svg class="h-10 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
-                            <span class="absolute -top-1 -right-1 h-4 w-4 bg-[#E67E22] text-[10px] text-white flex items-center justify-center font-bold rounded-full">0</span>
-                        </button>
-                        <a href="#" class="flex items-center gap-2 text-sm font-bold text-primary-dark hover:text-[#E67E22] transition-colors">
-                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                            Log in
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Categories Nav -->
-            <div class="bg-gray-50/50 border-t border-gray-100 hidden lg:block -mt-2 relative z-10">
-                <div class="container mx-auto px-6 py-3">
-                    <ul class="flex items-center gap-10 text-sm font-bold text-gray-600">
-                        <li><a href="#" class="text-[#E67E22]">Home</a></li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">About Us</a></li>
-                        <li class="relative group">
-                            <a href="#" class="flex items-center gap-1 hover:text-[#E67E22] transition-colors transition-all">Publishing <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></a>
-                        </li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">Marketing</a></li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">Add Ons</a></li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">Bookstore</a></li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-[#E67E22] transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-            </div>
-        </header>
 
         <main class="pt-[140px]">
             <!-- Hero Section Redesign -->
@@ -174,63 +114,29 @@
 
                             <!-- Features Grid -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
-                                <!-- Feat 1 -->
+                                @foreach($features->take(4) as $feature)
                                 <div class="space-y-4 group">
-                                    <div class="h-14 w-14 bg-orange-50 text-[#E67E22] rounded-2xl flex items-center justify-center border border-orange-100/50 group-hover:bg-orange-100 transition-colors">
-                                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                                    <div class="h-14 w-14 {{ $feature->bg_color }} {{ $feature->text_color }} rounded-2xl flex items-center justify-center border border-current/10 group-hover:bg-opacity-80 transition-colors bg-opacity-50 transition-all">
+                                        {!! $feature->icon_svg !!}
                                     </div>
                                     <div>
-                                        <h3 class="text-xl font-bold text-primary-dark">Comprehensive Support</h3>
-                                        <p class="text-gray-400 text-sm leading-relaxed mt-2 group-hover:text-gray-600 transition-colors">
-                                            From manuscript editing and cover design to marketing and distribution, we provide comprehensive support to bring your book to life.
+                                        <h3 class="text-xl font-bold text-primary-dark dark:text-white transition-colors">{{ $feature->title }}</h3>
+                                        <p class="text-gray-400 dark:text-slate-500 text-sm leading-relaxed mt-2 group-hover:text-gray-600 dark:group-hover:text-slate-300 transition-colors line-clamp-2">
+                                            {{ $feature->description }}
                                         </p>
                                     </div>
                                 </div>
-
-                                <!-- Feat 2 -->
-                                <div class="space-y-4 group">
-                                    <div class="h-14 w-14 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center border border-blue-100/50 group-hover:bg-blue-100 transition-colors">
-                                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-xl font-bold text-primary-dark">Quality and Excellence</h3>
-                                        <p class="text-gray-400 text-sm leading-relaxed mt-2 group-hover:text-gray-600 transition-colors">
-                                            We strive to exceed expectations by upholding the highest standards of quality and excellence in everything we do.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Feat 3 -->
-                                <div class="space-y-4 group">
-                                    <div class="h-14 w-14 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center border border-amber-100/50 group-hover:bg-amber-100 transition-colors">
-                                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-xl font-bold text-primary-dark">Diverse Selection</h3>
-                                        <p class="text-gray-400 text-sm leading-relaxed mt-2 group-hover:text-gray-600 transition-colors">
-                                            With a wide selection of books across various genres, we cater to readers of all interests and reading preferences.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Feat 4 -->
-                                <div class="space-y-4 group">
-                                    <div class="h-14 w-14 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center border border-purple-100/50 group-hover:bg-purple-100 transition-colors">
-                                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-xl font-bold text-primary-dark">Community and Connection</h3>
-                                        <p class="text-gray-400 text-sm leading-relaxed mt-2 group-hover:text-gray-600 transition-colors">
-                                            Being more than just a bookstore, we are a community that helps connect like-minded individuals who share a passion.
-                                        </p>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
 
-                            <button class="bg-[#E67E22] text-white px-12 py-5 rounded-2xl font-bold text-lg flex items-center gap-3 transition-all hover:bg-[#D35400] hover:scale-105 active:scale-95 shadow-2xl shadow-orange-500/30 group">
-                                SEE MORE
-                                <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                            </button>
+                            @if($features->count() > 4)
+                            <div class="mt-16 text-left">
+                                <button onclick="toggleModal('features-modal')" class="bg-[#E67E22] text-white px-12 py-5 rounded-2xl font-bold text-lg flex items-center gap-3 transition-all hover:bg-[#D35400] hover:scale-105 active:scale-95 shadow-2xl shadow-orange-500/30 group">
+                                    SEE MORE
+                                    <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                </button>
+                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -328,6 +234,59 @@
                 <div class="absolute bottom-1/4 -left-20 w-[30rem] h-[30rem] bg-orange-500/10 rounded-full blur-[100px] parallax-layer animate-pulse-slow" data-speed="-0.1"></div>
             </section>
 
+            @php
+                $testimonials = [
+                    [
+                        'quote' => 'Working with Books Academy was an absolute pleasure! Their team provided exceptional support throughout the entire publishing process, from editing to marketing. Thanks to their expertise, my book reached a wider audience than I ever imagined. I highly recommend Books Academy to any author looking to bring their vision to life!',
+                        'author' => 'Emily Johnson',
+                        'role' => 'Published Author',
+                        'image' => asset('images/testimonial.png')
+                    ],
+                    [
+                        'quote' => 'As a reader, I\'ve always been impressed by the diverse selection of books available at Books Academy. Whether I\'m looking for a gripping mystery or a heartwarming romance, I know I can find it in their collection. Plus, their customer service is top-notch – friendly, helpful always willing to go the extra mile. Books Academy has become my go-to destination for all my literary needs!',
+                        'author' => 'Sarah Thompson',
+                        'role' => 'Literary Enthusiast',
+                        'image' => asset('images/testimonial.png')
+                    ],
+                    [
+                        'quote' => 'I\'ve had the pleasure of partnering with Books Academy for several book launches I can\'t say enough good things about them! Their team is incredibly professional, responsive dedicated to helping authors succeed. Thanks to their marketing expertise, my books have consistently reached bestseller status on multiple platforms. If you\'re serious about taking your writing career to the next level, look no further than Books Academy!',
+                        'author' => 'Mark Stevens',
+                        'role' => 'Best-selling Author',
+                        'image' => asset('images/testimonial.png')
+                    ],
+                    [
+                        'quote' => 'Books Academy exceeded all my expectations! Not only did they help me publish my book, but they also provided valuable guidance and resources to help me navigate the world of self-publishing. Their dedication to quality and customer satisfaction is unmatched. I couldn\'t be happier with the results!',
+                        'author' => 'David Smith',
+                        'role' => 'Published Author',
+                        'image' => asset('images/testimonial.png')
+                    ]
+                ];
+
+                $newsItems = [
+                    [
+                        'date' => '19 Dec',
+                        'category' => 'UNCATEGORIZED / BOOKS ACADEMY',
+                        'title' => 'Add "What Happens When We Put Our Faith and Trust in God..."',
+                        'excerpt' => 'What Happens When We Put Our Faith and Trust in God (Latest Edition) by Paul Askew is a heartfelt, encouraging addition to your TBR list...',
+                        'image' => asset('images/news_train_tracks_fog.png')
+                    ],
+                    [
+                        'date' => '19 Dec',
+                        'category' => 'UNCATEGORIZED / BOOKS ACADEMY',
+                        'title' => 'Add "Falling Shadows" by Bonnie Pope to your TBR list',
+                        'excerpt' => 'Falling Shadows by Bonnie Pope is a gripping choice for your TBR list if you enjoy stories that blend romance, mystery and a touch of the...',
+                        'image' => asset('images/news_aerial_ocean.png')
+                    ],
+                    [
+                        'date' => '19 Dec',
+                        'category' => 'UNCATEGORIZED / BOOKS ACADEMY',
+                        'title' => 'Add "Three Faces of the Devil: A Memoir of Courage and..."',
+                        'excerpt' => 'Three Faces of the Devil: A Memoir of Courage and Hope by Marly Bergerud is a powerful, deeply personal choice for your TBR list if you...',
+                        'image' => asset('images/news_sunny_grass.png')
+                    ],
+                ];
+            @endphp
+
             <!-- Testimonials Section -->
             <section id="testimonials" class="py-32 bg-white relative overflow-hidden">
                 <div class="container mx-auto px-6">
@@ -340,7 +299,7 @@
                                 Testimonials
                             </div>
 
-                            <div class="space-y-8 relative">
+                            <div class="space-y-8 relative min-h-[300px]">
                                 <h2 class="text-6xl font-header font-bold text-primary-dark leading-tight">
                                     What Our <span class="text-primary-gold">Authors</span> <br/>
                                     Are Saying
@@ -349,37 +308,43 @@
                                 <!-- Quote Symbol -->
                                 <div class="absolute -top-10 -left-6 text-[180px] font-header text-primary-gold/5 pointer-events-none select-none">“</div>
 
-                                <p class="text-2xl italic font-header text-gray-600 leading-relaxed max-w-xl">
-                                    "Books Academy exceeded all my expectations! Not only did they help me publish my book, but they also provided valuable guidance and resources to help me navigate the world of self-publishing. Their dedication to quality and customer satisfaction is unmatched. I couldn't be happier with the results!"
-                                </p>
-                            </div>
-
-                            <div class="flex items-center justify-between">
-                                <div class="space-y-1">
-                                    <h4 class="text-xl font-bold text-primary-dark">David Smith</h4>
-                                    <p class="text-orange-500 font-bold text-sm">Published Author</p>
-                                </div>
-                                
-                                <!-- Stars -->
-                                <div class="flex gap-1 text-primary-gold">
-                                    @for($i=0; $i<5; $i++)
-                                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.719c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                    @endfor
+                                <div id="testimonial-container" class="grid grid-cols-1 grid-rows-1 relative">
+                                    @foreach($testimonials as $index => $testimonial)
+                                        <div class="testimonial-slide col-start-1 row-start-1 transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] {{ $index === 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 blur-sm pointer-events-none' }}" data-index="{{ $index }}">
+                                            <p class="text-2xl italic font-header text-gray-600 leading-relaxed max-w-xl">
+                                                "{{ $testimonial['quote'] }}"
+                                            </p>
+                                            
+                                            <div class="flex items-center justify-between mt-12">
+                                                <div class="space-y-1">
+                                                    <h4 class="text-xl font-bold text-primary-dark transition-colors duration-500">{{ $testimonial['author'] }}</h4>
+                                                    <p class="text-orange-500 font-bold text-sm">{{ $testimonial['role'] }}</p>
+                                                </div>
+                                                
+                                                <!-- Stars -->
+                                                <div class="flex gap-1 text-primary-gold">
+                                                    @for($i=0; $i<5; $i++)
+                                                        <svg class="h-5 w-5 hover:scale-110 transition-transform cursor-default" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.719c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                                                    @endfor
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
                                 </div>
                             </div>
 
                             <!-- Slider Controls -->
                             <div class="flex items-center gap-10 pt-4">
-                                <div class="flex gap-2">
-                                    <span class="w-8 h-2.5 bg-orange-500 rounded-full"></span>
-                                    <span class="w-2.5 h-2.5 bg-gray-200 rounded-full"></span>
-                                    <span class="w-2.5 h-2.5 bg-gray-200 rounded-full"></span>
+                                <div id="testimonial-dots" class="flex gap-2">
+                                    @foreach($testimonials as $index => $testimonial)
+                                        <button class="testimonial-dot w-2.5 h-2.5 rounded-full transition-all duration-300 {{ $index === 0 ? 'bg-orange-500 w-8' : 'bg-gray-200' }}" data-index="{{ $index }}"></button>
+                                    @endforeach
                                 </div>
                                 <div class="flex gap-4">
-                                    <button class="h-14 w-14 border border-gray-100 rounded-full flex items-center justify-center text-gray-400 hover:border-primary-gold hover:text-primary-gold transition-all hover:scale-110 active:scale-95">
+                                    <button id="prev-testimonial" class="h-14 w-14 border border-gray-100 rounded-full flex items-center justify-center text-gray-400 hover:border-primary-gold hover:text-primary-gold transition-all hover:scale-110 active:scale-95">
                                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
                                     </button>
-                                    <button class="h-14 w-14 border border-gray-100 rounded-full flex items-center justify-center text-gray-400 hover:border-primary-gold hover:text-primary-gold transition-all hover:scale-110 active:scale-95">
+                                    <button id="next-testimonial" class="h-14 w-14 border border-gray-100 rounded-full flex items-center justify-center text-gray-400 hover:border-primary-gold hover:text-primary-gold transition-all hover:scale-110 active:scale-95">
                                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
                                     </button>
                                 </div>
@@ -394,15 +359,221 @@
 
                             <!-- Main Media Container -->
                             <div class="relative z-10 w-full aspect-square bg-[#FDFBF9] shadow-[0_60px_100px_-20px_rgba(0,0,0,0.15)] rounded-[4rem] overflow-hidden group">
-                                <img src="{{ asset('images/testimonial.png') }}" alt="Testimonial Media" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-95 group-hover:brightness-100">
+                                <div id="testimonial-images">
+                                    @foreach($testimonials as $index => $testimonial)
+                                        <img src="{{ $testimonial['image'] }}" alt="{{ $testimonial['author'] }}" class="testimonial-img absolute inset-0 w-full h-full object-cover transition-all duration-1000 {{ $index === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-110' }} brightness-95 group-hover:brightness-100" data-index="{{ $index }}">
+                                    @endforeach
+                                </div>
                                 <div class="absolute inset-0 bg-gradient-to-l from-white/20 via-transparent to-transparent"></div>
                             </div>
                         </div>
 
                     </div>
                 </div>
+            </sectio            <!-- Contact Section (Requested Design) -->
+            <section id="contact" class="py-32 bg-white relative overflow-hidden">
+                <!-- Background Gradient Accents -->
+            <!-- Refined Contact Section -->
+            <section id="contact" class="py-32 bg-white relative overflow-hidden">
+                <!-- Soft Ambient Backgrounds -->
+                <div class="absolute top-0 left-0 w-full h-full bg-[#FCFBFA]/50 -z-20"></div>
+                <div class="absolute top-1/4 -left-[10%] w-[600px] h-[600px] bg-orange-50/40 rounded-full blur-[140px] -z-10 animate-pulse-slow"></div>
+                <div class="absolute bottom-1/4 -right-[10%] w-[500px] h-[500px] bg-blue-50/30 rounded-full blur-[120px] -z-10"></div>
+
+                <div class="container mx-auto px-6">
+                    <!-- Elegant Header -->
+                    <div class="text-center space-y-8 mb-28 scroll-reveal">
+                        <div class="inline-flex items-center gap-3 bg-white border border-gray-100 px-6 py-2 rounded-full shadow-sm">
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#E67E22]"></span>
+                            <span class="text-[#E67E22] font-black text-[9px] tracking-[0.4em] uppercase">GET IN TOUCH</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <h2 class="text-6xl font-bold text-primary-dark tracking-tight leading-tight">
+                                Let's Start a <span class="text-[#E67E22] font-header italic">Conversation</span>
+                            </h2>
+                            <p class="text-gray-400 font-medium text-base max-w-xl mx-auto leading-relaxed">
+                                Our team is here to help you with anything you need. Reach out today and let's bring your vision to life.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layout Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        
+                        <!-- CLEANER CONTACT FORM -->
+                        <div class="lg:col-span-5 bg-white p-10 rounded-[2.5rem] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.08)] border border-gray-100/50 scroll-reveal" style="--reveal-delay: 200ms">
+                            <div class="space-y-8">
+                                <div class="space-y-2">
+                                    <h3 class="text-2xl font-bold text-primary-dark tracking-tight">Send us a Message</h3>
+                                    <p class="text-xs text-gray-400 font-medium tracking-wide">We typically respond within a few hours.</p>
+                                </div>
+                                
+                                <form class="space-y-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div class="space-y-2">
+                                            <label class="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">FULL NAME</label>
+                                            <input type="text" placeholder="Your name" class="w-full bg-[#F9FAFB] border border-gray-50 py-3.5 px-6 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#E67E22]/10 focus:border-[#E67E22]/20 outline-none transition-all duration-300">
+                                        </div>
+                                        <div class="space-y-2">
+                                            <label class="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">EMAIL ADDRESS</label>
+                                            <input type="email" placeholder="example@mail.com" class="w-full bg-[#F9FAFB] border border-gray-50 py-3.5 px-6 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#E67E22]/10 focus:border-[#E67E22]/20 outline-none transition-all duration-300">
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <label class="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">SUBJECT</label>
+                                        <input type="text" placeholder="What is this about?" class="w-full bg-[#F9FAFB] border border-gray-50 py-3.5 px-6 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#E67E22]/10 focus:border-[#E67E22]/20 outline-none transition-all duration-300">
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <label class="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">MESSAGE</label>
+                                        <textarea rows="4" placeholder="Your message here..." class="w-full bg-[#F9FAFB] border border-gray-50 py-3.5 px-6 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#E67E22]/10 focus:border-[#E67E22]/20 outline-none transition-all duration-300 resize-none"></textarea>
+                                    </div>
+
+                                    <button class="w-full bg-[#1A1A1A] text-white p-4 rounded-xl font-bold text-[11px] tracking-[0.25em] uppercase shadow-lg shadow-black/5 flex items-center justify-center gap-3 hover:bg-[#E67E22] hover:shadow-orange-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all transform duration-500 group">
+                                        <svg class="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                        </svg>
+                                        SEND MESSAGE
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- SMALLER & CLEANER INFO BOXES -->
+                        <div class="lg:col-span-7 space-y-8 scroll-reveal" style="--reveal-delay: 400ms">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Call Us Plate -->
+                                <div class="bg-white p-8 rounded-[2rem] border border-gray-100 flex items-center gap-6 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 group">
+                                    <div class="h-12 w-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:rotate-6">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-1">CALL US</p>
+                                        <h4 class="text-lg font-bold text-primary-dark">+1 (555) 000-0000</h4>
+                                    </div>
+                                </div>
+
+                                <!-- Email Us Plate -->
+                                <div class="bg-white p-8 rounded-[2rem] border border-gray-100 flex items-center gap-6 hover:shadow-xl hover:shadow-orange-500/5 transition-all duration-500 group">
+                                    <div class="h-12 w-12 bg-orange-50 text-[#E67E22] rounded-2xl flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:rotate-6">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-1">EMAIL US</p>
+                                        <h4 class="text-lg font-bold text-primary-dark">hello@bookstore.com</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Map Module Refined -->
+                            <div class="relative bg-white p-2 rounded-[2.5rem] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.05)] border border-gray-100/50 group overflow-hidden">
+                                <div class="aspect-[16/8] w-full rounded-[2rem] overflow-hidden grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100914.50202867086!2d-122.507640204439!3d37.75781498305786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1712412345678!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                                </div>
+                                <!-- Floating Address Minimized -->
+                                <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl flex items-center gap-4 border border-white/50">
+                                    <div class="h-10 w-10 bg-[#E67E22] rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] font-black text-gray-300 uppercase tracking-widest">VISIT US</p>
+                                        <p class="text-xs font-bold text-gray-600">123 Bibliophile Way, San Francisco, CA 94103</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Minimal Footer Stats -->
+                            <div class="flex items-center gap-10 px-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 bg-orange-50 text-[#E67E22] rounded-lg flex items-center justify-center">
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Worldwide 24/7 Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
+    <!-- Features Modal -->
+    <div id="features-modal" class="fixed inset-0 z-[100] hidden overflow-y-auto overflow-x-hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop Overlay -->
+        <div onclick="toggleModal('features-modal')" class="fixed inset-0 bg-primary-dark/80 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
+
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <!-- Modal Box -->
+            <div class="relative bg-white w-full max-w-4xl rounded-[2.5rem] shadow-2xl transform transition-all overflow-hidden">
+                
+                <!-- Custom Close Button (Top Corner) -->
+                <button onclick="toggleModal('features-modal')" class="absolute top-8 right-8 z-[110] p-2 bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-600 rounded-xl transition-all active:scale-90 shadow-sm">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <!-- Header Content -->
+                <div class="px-10 pt-10 pb-8 border-b border-gray-100">
+                    <h3 class="text-4xl font-header font-bold text-black mb-2" id="modal-title">
+                        Why Choose <span class="text-[#E67E22]">Books Academy</span>?
+                    </h3>
+                    <p class="text-gray-500 text-lg font-medium">Exceptional service tailored for your publishing success.</p>
+                </div>
+                
+                <!-- Main Grid Content -->
+                <div class="px-10 py-10 max-h-[60vh] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        @foreach($features as $feature)
+                        <div class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100 hover:border-orange-200 hover:bg-white hover:shadow-xl transition-all duration-300 group">
+                            <div class="flex items-start gap-6">
+                                <div class="h-16 w-16 flex-shrink-0 {{ $feature->bg_color }} {{ $feature->text_color }} rounded-2xl flex items-center justify-center bg-opacity-20 border border-current/20 group-hover:scale-110 transition-transform">
+                                    <div class="w-8 h-8">
+                                        {!! str_replace('<svg', '<svg class="w-full h-full"', $feature->icon_svg) !!}
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <h4 class="text-xl font-extrabold text-black group-hover:text-[#E67E22] transition-colors uppercase tracking-tight">
+                                        {{ $feature->title }}
+                                    </h4>
+                                    <p class="text-gray-600 leading-relaxed font-medium">
+                                        {{ $feature->description }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Footer Bar -->
+                <div class="px-10 py-8 bg-gray-50 border-t border-gray-100 text-center">
+                    <p class="text-gray-500 font-bold uppercase tracking-widest text-xs opacity-60">Empowering Excellence in Publishing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @include('partials.footer')
+
+
+
+
+        <!-- Back to Top -->
+        <button id="back-to-top" class="fixed bottom-10 right-10 h-14 w-14 bg-black text-white rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-[#E67E22] hover:-translate-y-2 z-[100]">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" /></svg>
+        </button>
 
         <style>
             @keyframes slide-infinite {
@@ -470,6 +641,86 @@
 
             document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 
+            // Testimonial Slider Logic
+            let currentTestimonial = 0;
+            const testimonials = document.querySelectorAll('.testimonial-slide');
+            const testimonialImages = document.querySelectorAll('.testimonial-img');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            const totalTestimonials = testimonials.length;
+
+            function showTestimonial(index) {
+                testimonials.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove('opacity-0', 'translate-y-8', 'blur-sm', 'pointer-events-none');
+                        slide.classList.add('opacity-100', 'translate-y-0');
+                    } else {
+                        slide.classList.add('opacity-0', 'translate-y-8', 'blur-sm', 'pointer-events-none');
+                        slide.classList.remove('opacity-100', 'translate-y-0');
+                    }
+                });
+
+                testimonialImages.forEach((img, i) => {
+                    if (i === index) {
+                        img.classList.remove('opacity-0', 'scale-110', 'blur-[10px]');
+                        img.classList.add('opacity-100', 'scale-100');
+                    } else {
+                        img.classList.add('opacity-0', 'scale-110', 'blur-[10px]');
+                        img.classList.remove('opacity-100', 'scale-100');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('bg-orange-500', 'w-8', 'shadow-lg', 'shadow-orange-500/30');
+                        dot.classList.remove('bg-gray-200');
+                    } else {
+                        dot.classList.remove('bg-orange-500', 'w-8', 'shadow-lg', 'shadow-orange-500/30');
+                        dot.classList.add('bg-gray-200');
+                    }
+                });
+
+                currentTestimonial = index;
+            }
+
+            document.getElementById('next-testimonial')?.addEventListener('click', () => {
+                showTestimonial((currentTestimonial + 1) % totalTestimonials);
+            });
+
+            document.getElementById('prev-testimonial')?.addEventListener('click', () => {
+                showTestimonial((currentTestimonial - 1 + totalTestimonials) % totalTestimonials);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => showTestimonial(i));
+            });
+
+            // Auto-advance testimonials
+            setInterval(() => {
+                showTestimonial((currentTestimonial + 1) % totalTestimonials);
+            }, 8000);
+
+            // Modal Logic
+            window.toggleModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal.classList.contains('hidden')) {
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+
+            // Close on ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('features-modal');
+                    if (modal && !modal.classList.contains('hidden')) {
+                        toggleModal('features-modal');
+                    }
+                }
+            });
+
             document.addEventListener('scroll', () => {
                 const scrolled = window.pageYOffset;
                 const parallaxTargets = document.querySelectorAll('.parallax-target, .parallax-layer');
@@ -487,6 +738,21 @@
                         }
                     }
                 });
+            });
+
+            // Back to Top Button Logic
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 500) {
+                    backToTop?.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                    backToTop?.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    backToTop?.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                    backToTop?.classList.remove('opacity-100', 'translate-y-0');
+                }
+            });
+            backToTop?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         </script>
     </body>
