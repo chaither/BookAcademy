@@ -37,7 +37,7 @@
                     <div class="space-y-2">
                         <div class="flex items-center justify-between px-1">
                             <label class="text-[9px] font-black text-gray-400 tracking-[0.25em] uppercase">Password</label>
-                            <a href="#" class="text-[9px] font-black text-[#E67E22] tracking-widest uppercase hover:underline">Forgot?</a>
+                           
                         </div>
                         <div class="relative group">
                             <input type="password" name="password" required placeholder="••••••••" class="w-full bg-[#F9FAFB] border border-gray-100 py-4 px-6 rounded-2xl text-sm font-semibold focus:bg-white focus:ring-4 focus:ring-[#E67E22]/10 focus:border-[#E67E22]/30 outline-none transition-all duration-300 group-hover:border-gray-200">

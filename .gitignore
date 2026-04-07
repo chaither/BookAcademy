@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Keep SQLite DB tracked for initial deploy
+!/database/database.sqlite
+
